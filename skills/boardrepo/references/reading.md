@@ -51,5 +51,6 @@ geometry as a reconstruction and pass that caveat on.
 
 `show_board` opens a board, its history or a comparison where the client supports MCP Apps.
 Find the part or net with the read tools first, then pass `focus` (`view` plus `refs`, `nets`
-or `areaMm`) and the sheet or document the user asked for. A viewer opening is not evidence that
+or `areaMm`) and the sheet or document the user asked for. For an earlier version pass its
+versionId as `versionId`; without one the viewer opens the latest. A viewer opening is not evidence that
 checks passed. Still list the boards you cite with their URLs: not every client shows the card.

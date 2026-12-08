@@ -38,8 +38,9 @@ the fab's acceptance.
 ## Design review
 
 `review_board`, `get_findings` and `verify_claim` need review permission: the user's own boards,
-or team boards with current permission. If the connection lacks the access, the call asks the
-user to approve. A public link or team membership alone is not enough, and a stranger's public
+or team boards with current permission. If the connection lacks own-board access, the call asks
+the user to approve. Team boards also need **Include team boards**, which only a reconnect adds;
+a team board hidden for that reason answers not found. A public link or team membership alone is not enough, and a stranger's public
 board is excluded on purpose.
 
 1. `get_checks`. Where it disagrees with a finding, it wins.
@@ -62,6 +63,7 @@ board is excluded on purpose.
 ## verify_claim
 
 It checks that the items exist and that the named connections are real, not that a conclusion
-is right. Up to 25 of each kind per call, so verify everything in one or two calls. Refuted or
+is right. It reads the schematic netlist and stored findings, not copper: ground via, track and
+pour facts in `read_pcb` or `query_design` instead. Up to 25 of each kind per call, so verify everything in one or two calls. Refuted or
 unknown items stay out of the answer as fact. Without a stored netlist every part, net and
 connection is unknown: say that.

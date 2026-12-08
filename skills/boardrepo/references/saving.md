@@ -8,12 +8,16 @@ only tools the connection lists.
 
 | You are | Do this |
 |---|---|
-| a chat with no view of the user's files | `import_github_board` for a repository under their linked GitHub account; otherwise `create_upload_link` |
+| a chat with no view of the user's files | new board: `import_github_board` for a repository under their linked GitHub account, otherwise `create_upload_link`; new version: `create_upload_link` with the board |
 | an agent that can read the folder, on a connection that lists `prepare_board_upload` | the ZIP flow below |
-| an agent that can read the folder, on a connection that does not list it | `import_github_board`, or `create_upload_link` for the user to upload the folder |
+| an agent that can read the folder, on a connection that does not list it | as the chat row |
 
 The ZIP tools are not offered on every connection. The ChatGPT app, Codex through it included,
 never lists them.
+
+`import_github_board` only creates boards: on a repository already on BoardRepo it returns the
+existing board and saves nothing. For a new version without the ZIP flow, pass the board's
+`handle/slug` to `create_upload_link` and tell the user to finish the upload.
 
 `create_upload_link` returns a link that works once, for 15 minutes, only for the account that
 connected you. Show it to the user; do not open it yourself.

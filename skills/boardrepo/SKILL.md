@@ -49,7 +49,9 @@ with them or with a tool description, they win.
 Keep the `search_boards` query to one or two words. It sees public boards only. Ranking is by
 stars, which is attention, not quality. If nothing matches, drop a filter or keep only the most
 distinctive term before saying no board exists. A not-found board may exist but be hidden from
-this connection: say you could not find it, never guess.
+this connection: say you could not find it, never guess. Team boards are visible only when the
+user chose **Include team boards** when connecting; no call asks for it. If a team board the user
+names is not found, say they can reconnect with that option, without claiming it is the cause.
 
 ## Read the design
 
@@ -80,7 +82,8 @@ Checks are not a design review. Details: [references/checks-and-review.md](refer
 ## Review a board
 
 Only for boards the user can review: their own, or team boards they have permission on. If the
-connection lacks the access, the call asks the user to approve; do not report the board as missing.
+connection lacks own-board access, the call asks the user to approve; do not report the board as
+missing. Team boards also need **Include team boards**, as above.
 
 1. `get_checks`.
 2. `review_board` for findings. Read `notChecked`.
@@ -91,9 +94,11 @@ Findings are hypotheses. Weight them by `confidence`, and report what nothing ch
 
 ## State only what you verified
 
-On a reviewable board, pass the parts, nets and pin-to-net connections your answer relies on
-to `verify_claim` (up to 25 of each kind per call). Anything refuted or unknown stays out of the answer as
-fact. Elsewhere, trace each fact to a tool result from this conversation, never to memory of a
+On a reviewable board, pass the schematic parts, nets, pin-to-net connections and finding ids
+your answer relies on to `verify_claim` (up to 25 of each kind per call). Anything refuted or
+unknown stays out of the answer as fact. `verify_claim` reads the schematic netlist only: ground
+copper facts (vias, tracks, pours) in the `read_pcb` or `query_design` result for the same version.
+Elsewhere, trace each fact to a tool result from this conversation, never to memory of a
 datasheet or a similar design.
 
 ## Versions
@@ -104,7 +109,8 @@ keep reading one snapshot. Incomplete `coverage` is not evidence of no change. C
 on the latest version, and a rendered version is not a checked one.
 
 When `show_board` is listed, open the embedded viewer after the read tools found the part or
-net, and pass it as `focus`.
+net, and pass it as `focus`. The viewer takes `versionId`, not `version`: for an earlier version,
+pass the versionId the read echoed, or it opens the latest.
 
 ## Save, upload or change only when asked
 
@@ -113,7 +119,7 @@ lacks it, the call asks the user to approve. Read access never implies write acc
 
 | You are | Store a project with |
 |---|---|
-| a chat that cannot read the user's files | `import_github_board`, or `create_upload_link` for the user |
+| a chat that cannot read the user's files | new board: `import_github_board` or `create_upload_link`; new version: `create_upload_link` with the board |
 | an agent with the folder, `prepare_board_upload` listed | `get_board_upload_requirements`, `prepare_board_upload`, PUT the ZIP, `commit_board_upload` |
 
 Retries, BOM edits and releases: [references/saving.md](references/saving.md).
