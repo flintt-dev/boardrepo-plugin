@@ -8,7 +8,8 @@ review is BoardRepo's detectors reading the netlist. Report them separately.
 `get_checks` returns the stored result for the selected version: exact error and warning counts
 per category and paged example violations.
 
-- `ran: false` means not run. Never call that a pass.
+- `ran: false` means no usable result, never a pass. `unavailable` means reports exist but cannot
+  be read, and `lastRunFailed` means the last run failed: say which, not "never ran".
 - Read `drcRan` and `ercRan`. A zero count with either false is a half-run.
 - `ignoredChecks` are rules the author waived. They were never evaluated: say so.
 - `converted: true` means DRC ran on a reconstruction of another EDA tool's board. Treat
