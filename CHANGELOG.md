@@ -16,7 +16,8 @@ All notable changes to the BoardRepo plugin package are recorded here.
   request and asks the user to approve, instead of the agent sending them to reconnect.
 - Copper facts are grounded in `read_pcb`, not `verify_claim`; the viewer is pinned with `versionId`;
   team boards need **Include team boards** on reconnect; a new version without the ZIP flow goes
-  through `create_upload_link`, since `import_github_board` only creates boards.
+  through `create_upload_link`, since `import_github_board` only creates boards. Saving covers
+  personal boards only, and a manual save to a board that follows GitHub turns off its updates.
 - The ChatGPT app, Codex through it included, stores boards through `import_github_board` or
   `create_upload_link`; the ZIP path is used only when the connection lists it.
 - Correction to 1.0.0, which said "all 15 MCP tools": the default tool set defines 42 today, rollouts

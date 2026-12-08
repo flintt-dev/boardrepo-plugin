@@ -115,11 +115,12 @@ pass the versionId the read echoed, or it opens the latest.
 ## Save, upload or change only when asked
 
 Never write unless the user asked. A write needs "Read and save my boards"; if the connection
-lacks it, the call asks the user to approve. Read access never implies write access.
+lacks it, the call asks the user to approve. Read access never implies write access. Saving here
+covers the user's personal boards only: a team board is saved in BoardRepo or BoardRepo for KiCad.
 
 | You are | Store a project with |
 |---|---|
-| a chat that cannot read the user's files | new board: `import_github_board` or `create_upload_link`; new version: `create_upload_link` with the board |
+| a chat that cannot read the user's files | new board: `import_github_board` or `create_upload_link`; new version of a personal board: `create_upload_link` with the board |
 | an agent with the folder, `prepare_board_upload` listed | `get_board_upload_requirements`, `prepare_board_upload`, PUT the ZIP, `commit_board_upload` |
 
 Retries, BOM edits and releases: [references/saving.md](references/saving.md).

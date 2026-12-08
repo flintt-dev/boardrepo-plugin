@@ -1,6 +1,7 @@
 # Saving and changing boards
 
-Only on the user's request. Writes need "Read and save my boards": if the connection lacks it, the
+Only on the user's request, and only for the user's personal boards. Team boards are saved in
+BoardRepo or BoardRepo for KiCad, not through this connection. Writes need "Read and save my boards": if the connection lacks it, the
 listed tool asks the user to approve when called. Never infer write authority from read access. Call
 only tools the connection lists.
 
@@ -8,7 +9,7 @@ only tools the connection lists.
 
 | You are | Do this |
 |---|---|
-| a chat with no view of the user's files | new board: `import_github_board` for a repository under their linked GitHub account, otherwise `create_upload_link`; new version: `create_upload_link` with the board |
+| a chat with no view of the user's files | new board: `import_github_board` for a repository under their linked GitHub account, otherwise `create_upload_link`; new version of a personal board: `create_upload_link` with the board |
 | an agent that can read the folder, on a connection that lists `prepare_board_upload` | the ZIP flow below |
 | an agent that can read the folder, on a connection that does not list it | as the chat row |
 
@@ -18,6 +19,11 @@ never lists them.
 `import_github_board` only creates boards: on a repository already on BoardRepo it returns the
 existing board and saves nothing. For a new version without the ZIP flow, pass the board's
 `handle/slug` to `create_upload_link` and tell the user to finish the upload.
+
+A board that follows a GitHub repository updates from that repository's pushes. For "update it
+from GitHub", ask the user to push there, or use a GitHub sync action if the connection offers
+one. Warn before any upload or ZIP save to such a board: saving files by hand turns off its
+automatic updates.
 
 `create_upload_link` returns a link that works once, for 15 minutes, only for the account that
 connected you. Show it to the user; do not open it yourself.
