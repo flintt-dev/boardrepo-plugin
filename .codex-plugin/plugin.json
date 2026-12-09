@@ -1,7 +1,7 @@
 {
   "name": "boardrepo",
-  "version": "1.0.0",
-  "description": "A workspace for PCB projects. Explore public boards and inspect schematics, layouts, BOMs, files and saved versions with your AI assistant.",
+  "version": "1.2.0",
+  "description": "Connect your AI assistant to BoardRepo, the team workspace for KiCad. Find public reference designs, read schematics, PCB copper, BOMs, files and saved versions, run checks and review your own boards. Saving needs your explicit consent.",
   "author": {
     "name": "Flintt, Inc.",
     "email": "support@boardrepo.com",
@@ -14,6 +14,7 @@
     "electronics",
     "eda",
     "kicad",
+    "altium",
     "pcb-design",
     "hardware-design",
     "design-review",
@@ -25,8 +26,8 @@
   "apps": "./.app.json",
   "interface": {
     "displayName": "BoardRepo",
-    "shortDescription": "Your electronics workspace",
-    "longDescription": "BoardRepo is a workspace for PCB projects. Keep your KiCad designs and saved versions together, explore public boards, and bring real design context into your AI tools.\n\nConnect your AI assistant to find public PCB projects and inspect schematics, layouts, bills of materials and source files. Compare saved versions and read existing DRC/ERC reports, with citations and clear coverage limits.",
+    "shortDescription": "BoardRepo is a team workspace for professional KiCad work.",
+    "longDescription": "BoardRepo is a team workspace for professional KiCad work. Project source, saved versions, design reviews and board access sit in one place. People you invite view schematic, PCB, 3D and BOM in a browser without KiCad, while engineers keep designing in KiCad.\n\nInspect saved PCB projects with approved access: schematic connectivity, PCB copper, BOMs, source files, checks and reviews. Where the live connection offers them, open embedded board views, update personal BOM fields and create named releases of exact saved versions. Tool availability and the consent screen determine personal saves and organization access. Quoting may be disabled; no payment or order is placed.",
     "developerName": "Flintt, Inc.",
     "category": "Developer Tools",
     "capabilities": [

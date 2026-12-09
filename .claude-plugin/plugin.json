@@ -1,7 +1,7 @@
 {
   "name": "boardrepo",
-  "version": "1.0.0",
-  "description": "A workspace for PCB projects. Explore public boards and inspect schematics, layouts, BOMs, files and saved versions with your AI assistant.",
+  "version": "1.2.0",
+  "description": "Connect your AI assistant to BoardRepo, the team workspace for KiCad. Find public reference designs, read schematics, PCB copper, BOMs, files and saved versions, run checks and review your own boards. Saving needs your explicit consent.",
   "author": {
     "name": "Flintt, Inc.",
     "email": "support@boardrepo.com",
@@ -21,6 +21,7 @@
     "electronics",
     "eda",
     "kicad",
+    "altium",
     "pcb-design",
     "hardware-design",
     "design-review",
