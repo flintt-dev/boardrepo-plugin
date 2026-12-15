@@ -60,10 +60,18 @@ Ask before `add_bom_column` or `remove_bom_column`.
 
 ## Releases
 
-`list_board_releases` lists named releases; the newest one not withdrawn is the latest.
-`create_board_release` pins a name to one exact saved version. It does not edit the design.
-Reuse the same `requestId` and arguments after an interrupted response. `yank_board_release`
-withdraws a release only when the user asked for that exact one; say "withdraw" to the user.
+`list_board_releases` lists named releases. The latest is the newest active one.
+`create_board_release` asks the owner to name one exact published version.
+`yank_board_release` asks them to permanently withdraw a release. Only request the exact
+release the user named. Both need an active board-history `runId` for this connection.
+If the host cannot use board-history runs, including the ChatGPT app, direct the owner to
+the board's Releases tab.
+
+Show the owner the confirmation link and expiry. Never open it yourself. The owner signs in
+to BoardRepo and can enter a title and notes, or must enter a withdrawal reason. Never report
+a pending request as done. After the owner decides or a response is interrupted, repeat the
+same request with the same `requestId` and arguments to recover its status. If the outcome
+is unknown, check the release history before asking again.
 
 ## Manufacturing
 
