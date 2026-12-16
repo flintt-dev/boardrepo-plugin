@@ -104,8 +104,8 @@ datasheet or a similar design.
 ## Versions
 
 `list_board_versions` lists history. `compare_board_versions` says what changed, latest against
-the previous one by default. For tools that take `version`, pass back
-the echoed versionId to keep reading one snapshot. Incomplete `coverage` is not evidence of no change. Checks run only
+the previous one by default. For tools that take `version`, pass back the echoed versionId to
+keep reading one snapshot. Incomplete `coverage` is not evidence of no change. Checks run only
 on the latest version, and a rendered version is not a checked one.
 
 When `show_board` is listed, open the embedded viewer after the read tools found the part or
@@ -113,7 +113,8 @@ net, and pass it as `focus`. The viewer takes `versionId`, not `version`: for an
 pass the versionId the read echoed, or it opens the latest.
 
 When the user asks how a pin move affects a particular assembly, compare the exact
-saved sources and both BOMs with `compare_hardware_interfaces` if offered. Keep
+saved sources and both BOMs. Use `compare_hardware_interfaces` when the connection offers it
+through action discovery. Keep
 reported external tests separate from electrical verification. See
 [hardware changes and test history](references/hardware-handoff.md) for selections,
 run permissions, pagination and recovery.

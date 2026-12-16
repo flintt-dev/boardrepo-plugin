@@ -60,18 +60,22 @@ Ask before `add_bom_column` or `remove_bom_column`.
 
 ## Releases
 
-`list_board_releases` lists named releases. The latest is the newest active one.
-`create_board_release` asks the owner to name one exact published version.
-`yank_board_release` asks them to permanently withdraw a release. Only request the exact
-release the user named. Both need an active board-history `runId` for this connection.
-If the host cannot use board-history runs, including the ChatGPT app, direct the owner to
-the board's Releases tab.
+`list_board_releases` lists named releases on a board the connection can read. The latest
+is the newest active one. On supported connections, `create_board_release` asks the
+signed-in Personal board owner to name one published Main version. Pass an explicit
+version selector when the user names a version. `yank_board_release` asks the owner to
+permanently withdraw the exact release the user named. The release stays in history.
+Both requests need the user's active board-history `runId` for this connection and
+Personal save consent. In the ChatGPT app or another unsupported host, send the owner
+to the board's Releases tab in BoardRepo.
 
-Show the owner the confirmation link and expiry. Never open it yourself. The owner signs in
-to BoardRepo and can enter a title and notes, or must enter a withdrawal reason. Never report
-a pending request as done. After the owner decides or a response is interrupted, repeat the
-same request with the same `requestId` and arguments to recover its status. If the outcome
-is unknown, check the release history before asking again.
+Show the owner `confirmUrl` and `expiresAt` and let them open the link and decide in
+BoardRepo. The owner can enter a title and notes for creation and must provide a reason
+for withdrawal. The release stays unchanged while `needs_confirmation` is pending.
+Use a UUID `requestId` for both requests. For an older withdrawal sent without one,
+the tag and run identify the request. After a decision or interrupted response, repeat
+the same input, including the original `requestId` if supplied. If the outcome remains
+uncertain, read back the release history before requesting another decision.
 
 ## Manufacturing
 
