@@ -22,8 +22,8 @@ per category and paged example violations.
 `vendor` argument's description names the encoded houses and the layer counts each covers;
 `list_fab_profiles` lists their exact limits where it is listed. A vendor with no profile for
 the board's layer count answers unsupported: that means "not encoded", never "fails". These
-checks cover copper, drill, annular ring and edge geometry only. They are not a quote and not
-the fab's acceptance.
+checks cover copper, drill, annular ring and edge geometry only. Report which profile the
+result used and the limits it evaluated.
 
 ## Running checks
 
@@ -45,10 +45,11 @@ a team board hidden for that reason answers not found. A public link or team mem
 board is excluded on purpose.
 
 1. `get_checks`. Where it disagrees with a finding, it wins.
-2. `review_board`. If nothing is stored, its description says how to start a review; a running
-   review answers `running`, so call again shortly. Read `notChecked`: it lists what nothing
-   looked at.
-3. `get_findings` with the `finding_ids` you will report, for evidence, assumptions and limits.
+2. `review_board`. If the result says a review can run and points to the listed `refresh_review`
+   tool, use that tool to start a review of the latest version. While a review is running,
+   read its result later with `review_board`. Read `notChecked` for gaps in coverage.
+3. Pass the `finding_ids` you will report to `get_findings` if listed, or to `review_board`
+   when its schema offers that argument. Read the evidence, assumptions and limits.
 4. `verify_claim` on every designator, net, pin connection and finding id you will name.
 
 ## Weighting findings

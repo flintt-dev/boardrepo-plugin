@@ -18,10 +18,14 @@ open it in BoardRepo using an account with access to the report.
 - To compare two assemblies on one saved revision, keep the same source identity and
   manifest on both sides. Each side needs its exact variant and a distinct BOM digest.
   Request `populationDetails: true` in the comparison request to include fitted status.
-  When a report is shown from a permalink, **Save CLI input** exports its selected
-  request. Use it with `boardrepo handoff compare --input` or as the
-  `request` argument of `compare_hardware_interfaces`. Supply the project and run
-  arguments separately, including the Main run for a mixed comparison.
+
+**Save CLI input** exports the selected request from a comparison opened by permalink.
+For MCP, use the JSON object as `request` and pass `runId` alongside it. Add `mainRunId`
+only for Main to Change. The project IDs are already in the request's `before` and `after`
+selections. For the CLI, use
+`boardrepo handoff compare --project <UUID> --run <UUID> --input <selection.json>`.
+Add a separate `--main-run <UUID>` only for Main to Change. Use grants issued for the
+connection running the comparison.
 
 ## Check the result
 

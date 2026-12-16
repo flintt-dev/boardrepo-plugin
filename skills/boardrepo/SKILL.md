@@ -9,8 +9,8 @@ description: >-
   when the user names a BoardRepo board or boardrepo.com URL, wants a
   reference design or a board that uses a part, asks how a real design wires
   something ("what connects to U3", "how many vias on GND"), asks for a BOM,
-  asks whether a board passes DRC/ERC or whether a fab such as JLCPCB will
-  accept it, asks for a design review, asks what changed between versions, or
+  asks about DRC/ERC or geometry under a supported fabrication profile,
+  asks for a design review, asks what changed between versions, or
   asks to store a KiCad project on BoardRepo.
 license: MIT
 ---
@@ -28,8 +28,10 @@ review tools are available. It is the authority on how to report a review, and t
 not restate it. Follow it and the rest of the server's instructions; where this file disagrees
 with them or with a tool description, they win.
 
-- Use only tool names the connection lists. The list depends on the account and the server's
-  tool set. If the list has a newer tool for a job named here, use that one.
+- Call a tool directly when the connection lists it. For a catalog action, search for its exact
+  name in `find_actions` if listed. Use the returned `runWith` tool with the action name in
+  `action` and its arguments in `input`. If neither the tool nor the action is offered, stop that
+  path and use a supported alternative where this guide gives one.
 - A listed tool may need more access than the user granted. On the user's request, call it
   anyway: it asks the user to approve. Never say BoardRepo cannot do what a listed tool does.
 - Never invent a board reference, file path, designator or net name. Discover it.
@@ -87,7 +89,8 @@ missing. Team boards also need **Include team boards**, as above.
 
 1. `get_checks`.
 2. `review_board` for findings. Read `notChecked`.
-3. `get_findings` for any finding you will report.
+3. Read the full findings you will report using `get_findings` if listed, or `review_board`
+   with `finding_ids` when its schema offers that argument.
 4. `verify_claim` on every designator, net, connection and finding id you will name.
 
 Findings are hypotheses. Weight them by `confidence`, and report what nothing checked.
@@ -114,8 +117,7 @@ pass the versionId the read echoed, or it opens the latest.
 
 When the user asks how a pin move affects a particular assembly, compare the exact
 saved sources and both BOMs. Use `compare_hardware_interfaces` when the connection offers it
-through action discovery. Keep
-reported external tests separate from electrical verification. See
+through action discovery. Keep reported external tests separate from electrical verification. See
 [hardware changes and test history](references/hardware-handoff.md) for selections,
 run permissions, pagination and recovery.
 

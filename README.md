@@ -12,15 +12,16 @@ MCP server and adds one workflow skill that teaches it which tool answers which 
 
 - Find a public board that uses a part, and explain how its power circuit is wired from the schematic.
 - Read a board's BOM, PCB copper, files and saved versions, and say what changed between two versions.
-- Check whether a board passes KiCad DRC and ERC, and a fab house's limits.
+- Read KiCad DRC and ERC results and check geometry against an available fabrication profile.
 - Review your own board, verify every part and net it cites, and say what was not checked.
 - Save a KiCad project to BoardRepo, only when you ask and have granted save access.
 
 ## Access and data
 
-You sign in with BoardRepo OAuth when you connect. The consent screen preselects reading your own boards, public
-boards and **Include team boards**; you can choose public boards only. Saving needs explicit **Read and save my
-boards** consent. When a request needs more access than you granted, BoardRepo asks you to approve it first.
+You sign in with BoardRepo OAuth when you connect. The consent screen preselects reading your own boards and
+public boards. For eligible accounts, it also preselects **Include team boards**. You can choose public boards
+only. Saving needs explicit **Read and save my boards** consent. When a request needs more access than you granted,
+BoardRepo asks you to approve it first.
 
 The plugin runs no local code. Your assistant sends tool calls only to `https://boardrepo.com/mcp`. When you ask an
 agent with file access to save a project, it uploads the ZIP to a short-lived signed storage URL that BoardRepo

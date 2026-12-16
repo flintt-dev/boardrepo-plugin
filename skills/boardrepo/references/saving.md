@@ -52,11 +52,13 @@ each state as the result gives it.
 
 ## BOM sheet edits
 
-On the user's own boards only. Call `get_bom` first and name each line by its `part`; pass the
-`sheetVersionId` it returned. `update_bom_cells` changes MPN, manufacturer, supplier code, link,
-datasheet, alternate, notes and custom columns. Value, footprint, references and quantity come
-from the design and cannot change here. Write only values you verified, then read them back.
-Ask before `add_bom_column` or `remove_bom_column`.
+On the user's own boards only. Call `get_bom` first and name each line by its `part`. Pass
+the returned `sheetVersionId` to `update_bom_cells` if listed, or to `edit_bom_sheet` with
+`action` set to `set_cells` when the connection offers that tool. Editable fields include MPN,
+manufacturer, supplier code, link, datasheet, alternate, notes and custom columns. Value,
+footprint, references and quantity come from the design. Write only verified values, then read
+them back. Ask before adding or removing a column. Use the listed `add_bom_column` or
+`remove_bom_column` tool, or use `edit_bom_sheet` with `add_column` or `remove_column`.
 
 ## Releases
 
@@ -76,9 +78,3 @@ Use a UUID `requestId` for both requests. For an older withdrawal sent without o
 the tag and run identify the request. After a decision or interrupted response, repeat
 the same input, including the original `requestId` if supplied. If the outcome remains
 uncertain, read back the release history before requesting another decision.
-
-## Manufacturing
-
-Manufacturing package and order tools appear only on some connections. Use them as their
-descriptions say, only on request. Never pay, place an order or accept terms as part of a
-review or a release.
