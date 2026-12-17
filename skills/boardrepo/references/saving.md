@@ -53,12 +53,10 @@ each state as the result gives it.
 ## BOM sheet edits
 
 On the user's own boards only. Call `get_bom` first and name each line by its `part`. Pass
-the returned `sheetVersionId` to `update_bom_cells` if listed, or to `edit_bom_sheet` with
-`action` set to `set_cells` when the connection offers that tool. Editable fields include MPN,
+the returned `sheetVersionId` to `edit_bom_sheet` with `action` set to `set_cells`. Editable fields include MPN,
 manufacturer, supplier code, link, datasheet, alternate, notes and custom columns. Value,
 footprint, references and quantity come from the design. Write only verified values, then read
-them back. Ask before adding or removing a column. Use the listed `add_bom_column` or
-`remove_bom_column` tool, or use `edit_bom_sheet` with `add_column` or `remove_column`.
+them back. Ask before adding or removing a column. Use `edit_bom_sheet` with `add_column` or `remove_column`.
 
 ## Releases
 

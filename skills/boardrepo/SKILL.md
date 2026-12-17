@@ -90,8 +90,7 @@ missing. Team boards also need **Include team boards**, as above.
 
 1. `get_checks`.
 2. `review_board` for findings. Read `notChecked`.
-3. Read the full findings you will report using `get_findings` if listed, or `review_board`
-   with `finding_ids` when its schema offers that argument.
+3. Read the full findings you will report using `review_board` with `finding_ids`.
 4. `verify_claim` on every designator, net, connection and finding id you will name.
 
 Findings are hypotheses. Weight them by `confidence`, and report what nothing checked.
