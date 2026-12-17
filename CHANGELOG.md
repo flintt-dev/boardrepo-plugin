@@ -6,7 +6,7 @@ All notable changes to the BoardRepo plugin package are recorded here.
 
 - Added the Change workflow: `list_changes`, `get_change`, `compare_change`, `start_change`,
   `push_change`, `propose_change_update` and `request_change_review`, in
-  `references/changes.md`. It says what an assistant may never do (approve, apply, push to a
+  `references/changes.md`. It says what an assistant may never do (approve, merge, push to a
   shared Change) and what each refusal means.
 
 ## [1.2.0] - 2026-12-08

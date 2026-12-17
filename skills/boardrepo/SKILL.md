@@ -124,11 +124,11 @@ run permissions, pagination and recovery.
 
 ## Work in a Change
 
-To modify a design that is on BoardRepo, work in a Change: an isolated line of work that only a
-person can review and apply. `list_changes`, `get_change` and `compare_change` read. When the
+To modify a design that is on BoardRepo, work in a Change: an isolated piece of work that only a
+person can review and merge into Main. `list_changes`, `get_change` and `compare_change` read. When the
 user asked for an edit and `start_change` is listed, start a Change, edit a copy of the project
-from `pull_board`, and save revisions with `push_change`. You never approve, apply or publish,
-and a Change that is shared takes a proposal, not a Push. Steps, refusals and recovery:
+from `pull_board`, and save revisions with `push_change`. You never approve, merge or release,
+and a Change that is shared takes a Suggestion, not a Push. Steps, refusals and recovery:
 [references/changes.md](references/changes.md).
 
 ## Save, upload or change only when asked
