@@ -20,8 +20,10 @@ MCP server and adds one workflow skill that teaches it which tool answers which 
 
 You sign in with BoardRepo OAuth when you connect. The consent screen preselects reading your own boards and
 public boards. For eligible accounts, it also preselects **Include team boards**. You can choose public boards
-only. Saving needs explicit **Read and save my boards** consent. When a request needs more access than you granted,
-BoardRepo asks you to approve it first.
+only. Saving needs explicit **Read and save my boards** consent, which the screen describes as: "Create and edit your
+boards, libraries and profile, push work to your boards including directly to Main, and message your marketplace
+orders. Publishing a release, merging and approving still need you in the browser." When a request needs more access
+than you granted, BoardRepo asks you to approve it first.
 
 The plugin runs no local code. Your assistant sends tool calls only to `https://boardrepo.com/mcp`. When you ask an
 agent with file access to save a project, it uploads the ZIP to a short-lived signed storage URL that BoardRepo
