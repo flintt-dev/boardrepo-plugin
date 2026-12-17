@@ -10,8 +10,9 @@ description: >-
   reference design or a board that uses a part, asks how a real design wires
   something ("what connects to U3", "how many vias on GND"), asks for a BOM,
   asks about DRC/ERC or geometry under a supported fabrication profile,
-  asks for a design review, asks what changed between versions, or
-  asks to store a KiCad project on BoardRepo.
+  asks for a design review, asks what changed between versions, asks to
+  edit a board in an isolated Change for review, or asks to store a KiCad
+  project on BoardRepo.
 license: MIT
 ---
 
@@ -120,6 +121,15 @@ saved sources and both BOMs. Use `compare_hardware_interfaces` when the connecti
 through action discovery. Keep reported external tests separate from electrical verification. See
 [hardware changes and test history](references/hardware-handoff.md) for selections,
 run permissions, pagination and recovery.
+
+## Work in a Change
+
+To modify a design that is on BoardRepo, work in a Change: an isolated piece of work that only a
+person can review and merge into Main. `list_changes`, `get_change` and `compare_change` read. When the
+user asked for an edit and `start_change` is listed, start a Change, edit a copy of the project
+from `pull_board`, and save revisions with `push_change`. You never approve, merge or release,
+and a Change that is shared takes a Suggestion, not a Push. Steps, refusals and recovery:
+[references/changes.md](references/changes.md).
 
 ## Save, upload or change only when asked
 
