@@ -52,7 +52,9 @@ approve.
 
 After a lost answer, repeat the same call with the same `operationKey`. `start_change` answers
 the same Change and run; `push_change` answers the saved receipt or a new address for the same
-ZIP. Never reuse a key for different work.
+ZIP. `pending` means an upload is still in flight: wait and ask again. `failed` is final for that
+key, for example after an upload that was cut off: read `get_change` and push again with a new
+`operationKey`. Never reuse a key for different work.
 
 The user, or a manager of the board, can stop your run in BoardRepo at any time. After that every
 Push is refused. Tell the user and stop; do not start another Change to get around it.
