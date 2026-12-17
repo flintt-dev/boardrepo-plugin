@@ -8,6 +8,9 @@ All notable changes to the BoardRepo plugin package are recorded here.
   `push_change`, `propose_change_update` and `request_change_review`, in
   `references/changes.md`. It says what an assistant may never do (approve, merge, push to a
   shared Change) and what each refusal means.
+- The guidance names only the tools the server lists now: `review_board` with `finding_ids`,
+  `refresh_review` and `edit_bom_sheet`. The "if listed" branches for `get_findings`,
+  `list_fab_profiles`, `update_bom_cells`, `add_bom_column` and `remove_bom_column` are gone.
 
 ## [1.2.0] - 2026-12-08
 
