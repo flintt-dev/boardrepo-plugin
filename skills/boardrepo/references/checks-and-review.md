@@ -19,8 +19,8 @@ per category and paged example violations.
 ## Fab houses
 
 `get_checks` with `vendor` reads a stored fab check; `run_checks` with `vendor` starts one. The
-`vendor` argument's description names the encoded houses and the layer counts each covers;
-`list_fab_profiles` lists their exact limits where it is listed. A vendor with no profile for
+`vendor` argument's description names the encoded houses and the layer counts each covers; a
+vendor result carries that house's profiles with their exact limits. A vendor with no profile for
 the board's layer count answers unsupported: that means "not encoded", never "fails". These
 checks cover copper, drill, annular ring and edge geometry only. Report which profile the
 result used and the limits it evaluated.
@@ -38,7 +38,7 @@ result used and the limits it evaluated.
 
 ## Design review
 
-`review_board`, `get_findings` and `verify_claim` need review permission: the user's own boards,
+`review_board` and `verify_claim` need review permission: the user's own boards,
 or team boards with current permission. If the connection lacks own-board access, the call asks
 the user to approve. Team boards also need **Include team boards**, which only a reconnect adds;
 a team board hidden for that reason answers not found. A public link or team membership alone is not enough, and a stranger's public
@@ -48,8 +48,8 @@ board is excluded on purpose.
 2. `review_board`. If the result says a review can run and points to the listed `refresh_review`
    tool, use that tool to start a review of the latest version. While a review is running,
    read its result later with `review_board`. Read `notChecked` for gaps in coverage.
-3. Pass the `finding_ids` you will report to `get_findings` if listed, or to `review_board`
-   when its schema offers that argument. Read the evidence, assumptions and limits.
+3. Pass the `finding_ids` you will report to `review_board`. Read the evidence, assumptions and
+   limits.
 4. `verify_claim` on every designator, net, pin connection and finding id you will name.
 
 ## Weighting findings
