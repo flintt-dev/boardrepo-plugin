@@ -3,7 +3,7 @@
 This is BoardRepo's plugin for AI agents and assistants. It works in ChatGPT, Codex, Claude Code, and Claude Cowork,
 and in Cursor and Grok Build. It is not the KiCad plugin: to push and pull KiCad projects from inside KiCad, install
 [BoardRepo for KiCad](https://boardrepo.com/sync), which needs KiCad 9.0.1 or newer for the PCB Editor and KiCad 10
-for the Schematic Editor.
+or newer for the Schematic Editor.
 
 BoardRepo is a team workspace for professional KiCad work. The plugin connects your assistant to BoardRepo's hosted
 MCP server and adds one workflow skill that teaches it which tool answers which question.
