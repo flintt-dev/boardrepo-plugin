@@ -2,6 +2,37 @@
 
 All notable changes to the BoardRepo plugin package are recorded here.
 
+## [1.3.0] - 2026-12-23
+
+- Codex connects to BoardRepo itself (`mcp.json`) instead of through the ChatGPT app. Through the app it
+  could not push files, work on branches or change team boards. The app mapping `.app.json` is gone.
+- The README has a Connect table for every assistant.
+- `SKILL.md` and `references/saving.md` say how to save to a team's board
+  (`prepare_organization_version`, `publish_organization_version`, or a Change). They said a team board
+  could not be saved through this connection.
+- They also say what Codex does when it is connected through the ChatGPT app, and when to offer
+  `send_feedback`.
+
+- `references/saving.md` and `references/changes.md` say that every ZIP save names the push its files were
+  made from (`filesFromVersionId`, or `filesFromRevision` on a branch), and what to do when the server
+  answers that a newer push exists. They also say what to name for files from the user's own folder.
+- `references/changes.md` says that a plain Update from Main by the user and a review request leave the
+  Change open to the assistant's pushes, that each push needs its own review request, and what
+  `sharedCause` and `session_ended` mean. It said a review request ended the right to push.
+- `references/saving.md` says what `rewritten_addresses` means and how to clear it.
+- `SKILL.md` and `references/saving.md` say what `import_github_board` does now: it starts nothing and
+  stores nothing, and names the Import from GitHub page where the user imports the repository.
+  They said it creates boards and returns the existing board for a repository already imported.
+- `references/saving.md` says new boards are private. They were unlisted (anyone with the link)
+  until Unlisted stopped being offered.
+- Added the Change workflow: `list_changes`, `get_change`, `compare_change`, `start_change`,
+  `push_change`, `propose_change_update` and `request_change_review`, in
+  `references/changes.md`. It says what an assistant may never do (approve, merge, push to a
+  shared Change) and what each refusal means.
+- The guidance names only the tools the server lists now: `review_board` with `finding_ids`,
+  `refresh_review` and `edit_bom_sheet`. The "if listed" branches for `get_findings`,
+  `list_fab_profiles`, `update_bom_cells`, `add_bom_column` and `remove_bom_column` are gone.
+
 ## [1.2.0] - 2026-12-08
 
 - Rewrote the skill against the current server: a short `SKILL.md` that routes each question to one

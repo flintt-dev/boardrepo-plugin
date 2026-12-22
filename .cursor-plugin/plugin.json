@@ -1,6 +1,6 @@
 {
   "name": "boardrepo",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Connect your AI assistant to BoardRepo, the team workspace for KiCad. Find public reference designs, read schematics, PCB copper, BOMs, files and saved versions, run checks and review your own boards. Saving needs your explicit consent.",
   "author": {
     "name": "BoardRepo",
