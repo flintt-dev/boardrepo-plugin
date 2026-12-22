@@ -9,9 +9,10 @@ description: >-
   when the user names a BoardRepo board or boardrepo.com URL, wants a
   reference design or a board that uses a part, asks how a real design wires
   something ("what connects to U3", "how many vias on GND"), asks for a BOM,
-  asks whether a board passes DRC/ERC or whether a fab such as JLCPCB will
-  accept it, asks for a design review, asks what changed between versions, or
-  asks to store a KiCad project on BoardRepo.
+  asks about DRC/ERC or geometry under a supported fabrication profile,
+  asks for a design review, asks what changed between versions, asks to
+  edit a board in an isolated Change for review, or asks to store a KiCad
+  project on BoardRepo.
 license: MIT
 ---
 
@@ -28,8 +29,10 @@ review tools are available. It is the authority on how to report a review, and t
 not restate it. Follow it and the rest of the server's instructions; where this file disagrees
 with them or with a tool description, they win.
 
-- Use only tool names the connection lists. The list depends on the account and the server's
-  tool set. If the list has a newer tool for a job named here, use that one.
+- Call a tool directly when the connection lists it. For a catalog action, search for its exact
+  name in `find_actions` if listed. Use the returned `runWith` tool with the action name in
+  `action` and its arguments in `input`. If neither the tool nor the action is offered, stop that
+  path and use a supported alternative where this guide gives one.
 - A listed tool may need more access than the user granted. On the user's request, call it
   anyway: it asks the user to approve. Never say BoardRepo cannot do what a listed tool does.
 - Never invent a board reference, file path, designator or net name. Discover it.
@@ -87,7 +90,7 @@ missing. Team boards also need **Include team boards**, as above.
 
 1. `get_checks`.
 2. `review_board` for findings. Read `notChecked`.
-3. `get_findings` for any finding you will report.
+3. Read the full findings you will report using `review_board` with `finding_ids`.
 4. `verify_claim` on every designator, net, connection and finding id you will name.
 
 Findings are hypotheses. Weight them by `confidence`, and report what nothing checked.
@@ -104,7 +107,7 @@ datasheet or a similar design.
 ## Versions
 
 `list_board_versions` lists history. `compare_board_versions` says what changed, latest against
-the previous one by default. Every read tool takes `version`; pass back the echoed versionId to
+the previous one by default. For tools that take `version`, pass back the echoed versionId to
 keep reading one snapshot. Incomplete `coverage` is not evidence of no change. Checks run only
 on the latest version, and a rendered version is not a checked one.
 
@@ -112,15 +115,37 @@ When `show_board` is listed, open the embedded viewer after the read tools found
 net, and pass it as `focus`. The viewer takes `versionId`, not `version`: for an earlier version,
 pass the versionId the read echoed, or it opens the latest.
 
+When the user asks how a pin move affects a particular assembly, compare the exact
+saved sources and both BOMs. Use `compare_hardware_interfaces` when the connection offers it
+through action discovery. Keep reported external tests separate from electrical verification. See
+[hardware changes and test history](references/hardware-handoff.md) for selections,
+run permissions, pagination and recovery.
+
+## Work in a Change
+
+To modify a design that is on BoardRepo, work in a Change: an isolated piece of work that only a
+person can review and merge into Main. `list_changes`, `get_change` and `compare_change` read. When the
+user asked for an edit and `start_change` is listed, start a Change, edit a copy of the project
+from `pull_board`, and save revisions with `push_change`. You never approve, merge or release,
+and a Change that is shared takes a Suggestion, not a Push. Steps, refusals and recovery:
+[references/changes.md](references/changes.md).
+
 ## Save, upload or change only when asked
 
 Never write unless the user asked. A write needs "Read and save my boards"; if the connection
-lacks it, the call asks the user to approve. Read access never implies write access. Saving here
-covers the user's personal boards only: a team board is saved in BoardRepo or BoardRepo for KiCad.
+lacks it, the call asks the user to approve. Read access never implies write access. Changes on a
+team's boards also need the team boxes on the consent screen.
 
 | You are | Store a project with |
 |---|---|
-| a chat that cannot read the user's files | new board: `import_github_board` or `create_upload_link`; new version of a personal board: `create_upload_link` with the board |
-| an agent with the folder, `prepare_board_upload` listed | `get_board_upload_requirements`, `prepare_board_upload`, PUT the ZIP, `commit_board_upload` |
+| a chat that cannot read the user's files | new board: `create_upload_link`, or for a GitHub repository `import_github_board`, which only names the page where the user imports it; new version of a personal board: `create_upload_link` with the board |
+| an agent with the folder, `prepare_board_upload` listed | the user's own board: `get_board_upload_requirements`, `prepare_board_upload`, PUT the ZIP, `commit_board_upload` |
+| the same agent, a team's board | the catalog actions `prepare_organization_version`, PUT the ZIP, `publish_organization_version`, which returns a link the user opens to save; or a Change, when the team wants review first |
+| Codex through the ChatGPT app: it has the folder, but `prepare_board_upload` is not listed | it cannot send files there. Say why, and offer to connect Codex directly: [references/saving.md](references/saving.md) |
 
 Retries, BOM edits and releases: [references/saving.md](references/saving.md).
+
+## When BoardRepo cannot do it
+
+Say so plainly and name what does work. If a tool failed for no clear reason, gave a wrong answer, or BoardRepo lacks
+what the user asked for, offer to tell the BoardRepo team with `send_feedback`, and send it only if the user agrees.

@@ -1,6 +1,6 @@
 {
   "name": "boardrepo",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Connect your AI assistant to BoardRepo, the team workspace for KiCad. Find public reference designs, read schematics, PCB copper, BOMs, files and saved versions, run checks and review your own boards. Saving needs your explicit consent.",
   "author": {
     "name": "Flintt, Inc.",
@@ -23,15 +23,16 @@
     "drc"
   ],
   "skills": "./skills/",
-  "apps": "./.app.json",
+  "mcpServers": "./mcp.json",
   "interface": {
     "displayName": "BoardRepo",
     "shortDescription": "BoardRepo is a team workspace for professional KiCad work.",
-    "longDescription": "BoardRepo is a team workspace for professional KiCad work. Project source, saved versions, design reviews and board access sit in one place. People you invite view schematic, PCB, 3D and BOM in a browser without KiCad, while engineers keep designing in KiCad.\n\nInspect saved PCB projects with approved access: schematic connectivity, PCB copper, BOMs, source files, checks and reviews. Where the live connection offers them, open embedded board views, update personal BOM fields and create named releases of exact saved versions. Tool availability and the consent screen determine personal saves and organization access. Quoting may be disabled; no payment or order is placed.",
+    "longDescription": "BoardRepo is a team workspace for professional KiCad work. Project source, saved versions, design reviews and board access sit in one place. People you invite view schematic, PCB, 3D and BOM in a browser without KiCad, while engineers keep designing in KiCad.\n\nInspect saved PCB projects with approved access: schematic connectivity, PCB copper, BOMs, source files, checks and reviews. Where the live connection offers it, save pushes to your own and your team's boards, or work on a branch for review, once you allow it on the consent screen. Publishing a release, merging and approving still need you in the browser.",
     "developerName": "Flintt, Inc.",
     "category": "Developer Tools",
     "capabilities": [
-      "Read"
+      "Read",
+      "Write"
     ],
     "websiteURL": "https://boardrepo.com/connect",
     "privacyPolicyURL": "https://boardrepo.com/privacy",
