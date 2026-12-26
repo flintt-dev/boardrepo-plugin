@@ -11,16 +11,34 @@ only tools the connection lists.
 |---|---|
 | a chat with no view of the user's files | new board: `create_upload_link`, or for a repository on GitHub `import_github_board`, which only names the page where the user imports it; new version of a personal board: `create_upload_link` with the board |
 | an agent that can read the folder, on a connection that lists `prepare_board_upload` | the ZIP flow below |
-| Codex, on a connection that does not list it | "Connect Codex directly" below, or as the chat row |
+| ChatGPT or Codex, on a connection that lists `push_board` | "push_board" below |
+| Codex, on a connection that lists neither | "Connect Codex directly" below, or as the chat row |
 | an agent for a team's board | "Team boards" below |
 
 The ZIP tools are not offered on every connection. The ChatGPT app, Codex through it included,
-never lists them.
+never lists them. It may list `push_board` instead.
+
+## push_board
+
+Only on some connections of the ChatGPT app. It saves a ZIP you attach as `archive`, to the user's own
+boards only.
+
+1. Make the ZIP as "What goes in the ZIP" below says: the whole folder for a new board, only the changed
+   files for a new version.
+2. A new board: `name` and `visibility` "private". A new version: `board`, its current `visibility`,
+   `fileMode` "changes" and `filesFromVersionId`, the push the files came from (step 1 of the ZIP flow says
+   how to know it).
+3. `message` says what changed; `operationId` is a new UUID. Keep both, and the same ZIP, for every retry.
+4. `state` "pending" means accepted and still running: follow it with `get_board_operation`.
+
+If the ZIP cannot be downloaded, attach it again with the same `operationId`; if that fails too, use
+`create_upload_link`.
 
 ## Connect Codex directly
 
-Codex reached through the ChatGPT app can read boards, but it cannot send files, work on branches or
-change team boards. Connected directly, it can. Tell the user this, and if they agree run:
+Codex reached through the ChatGPT app can read boards, but it cannot work on branches or change team
+boards, and it can send files only where `push_board` is listed. Connected directly, it can do all of
+it. Tell the user this, and if they agree run:
 
 ```bash
 codex mcp add boardrepo --url https://boardrepo.com/mcp
@@ -57,6 +75,29 @@ connected you. Show it to the user; do not open it yourself.
 An empty `list_my_boards` on a connection that can store returns `nextSteps` in the order to
 offer them.
 
+## What goes in the ZIP
+
+| You are saving | ZIP | `fileMode` |
+|---|---|---|
+| a new board | the whole project folder | "whole", or leave it out |
+| a new version of a board | only the files you changed or added, at their project paths | "changes" |
+| a new version, when you hold every file of the push you started from | the whole project folder also works | "whole" |
+
+With "changes" the board keeps every file you did not send. After a download that left files out (only
+what changed since a push, or no 3D models), "changes" is the only right choice: the folder is not whole.
+
+Name a file in `deletedPaths` only when the user wants it removed, with either mode. A rename is the new
+file in the ZIP and the old path in `deletedPaths`. Never list a file because your download or your ZIP
+does not have it. Send the same `fileMode` and `deletedPaths` in every step of one save.
+
+Paths in the ZIP are the board's own paths. Never add a top folder that the board does not have: with
+"changes" that would save a second copy beside the real files.
+
+"The ZIP omits files" means nothing was saved. ZIP only the files you changed or added and send them
+with `fileMode` "changes", the `deletedPaths` the user asked for and a new `operationId` (`operationKey` on
+a branch). If the tool does not take `fileMode`, download every file again without filters, make your change
+there and send the whole folder.
+
 ## The ZIP flow
 
 1. `get_board_upload_requirements`, with no board for a new one or the user's `handle/slug` for
@@ -69,11 +110,11 @@ offer them.
    Files from the user's own folder that no push is noted for: pull the board, compare, put the
    user's changes onto the pulled files, and name the push you pulled. Never name a push you did
    not compare the files with.
-2. ZIP the complete project folder.
+2. Make the ZIP: the whole folder for a new board, only the changed files for a new version (above).
 3. `prepare_board_upload`. It returns a signed PUT URL valid for 5 minutes. Keep it secret: never
    show or log it.
 4. PUT the exact ZIP with the returned method and headers, no BoardRepo token.
-5. `commit_board_upload` with the same metadata and `operationId`.
+5. `commit_board_upload` with the same metadata, `fileMode`, `deletedPaths` and `operationId`.
 
 After a timeout or lost response, call `get_board_operation` with the same `operationId` and
 retry the same commit. Never invent a new operation. `pending` means accepted and still running.

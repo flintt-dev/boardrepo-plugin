@@ -2,6 +2,15 @@
 
 All notable changes to the BoardRepo plugin package are recorded here.
 
+## [1.3.1] - 2026-12-26
+
+- `SKILL.md` and `references/saving.md` say when ChatGPT, or Codex through the ChatGPT app, pushes with
+  `push_board`: only where the connection lists it.
+- `SKILL.md`, `references/saving.md` and `references/changes.md` say what goes in the ZIP: the whole folder
+  for a new board, only the changed files with `fileMode` "changes" for a board or branch that exists. They
+  said to ZIP the whole folder every time, which is refused after a download that left files out. They also
+  say what to do when the server answers that the ZIP omits files.
+
 ## [1.3.0] - 2026-12-23
 
 - Codex connects to BoardRepo itself (`mcp.json`) instead of through the ChatGPT app. Through the app it
