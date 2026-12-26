@@ -41,14 +41,16 @@ approve.
    open project.
 2. `start_change` with a title and a fresh lowercase UUID as `operationKey`. Keep `changeId`,
    `runId`, `revision`, `lifecycleVersion`, `baseVersionId` and `manifestDigest` from the answer.
-3. Make the edits. ZIP the whole project folder, not only the changed files.
+3. Make the edits. ZIP only the files you changed or added, at their project paths. The branch keeps the
+   others. Send the whole folder only if you hold every file of the branch.
    If `baseVersionId` is not the push you unpacked in step 1, pull again first: the branch starts
    from a newer Main than your files.
 4. `push_change` with where the files came from, `filesFromVersionId` (the `versionId` from
    `pull_board`) for files made from Main or `filesFromRevision` for files made from this branch,
    with those values as `expectedRevision`, `expectedLifecycleVersion`,
    `expectedBaseVersionId` and `priorManifestDigest`, a new `operationKey`, a one-line `message`,
-   and the ZIP's lowercase SHA-256 and size.
+   `fileMode` "changes" ("whole" for the whole folder), and the ZIP's lowercase SHA-256 and size.
+   Name a file in `deletedPaths` only when the user wants it removed, never because your ZIP lacks it.
 5. PUT the exact ZIP to the returned `uploadUrl` with `Content-Type: application/zip`. Keep the
    URL secret: never print it, log it or show it to the user. It accepts only that ZIP.
 6. The PUT answers the receipt. For the next Push, quote the receipt's `revision`,
@@ -78,6 +80,7 @@ read and compare, and leave the edit to the user or to an agent with the folder.
 | `not_allowed`, code `shared_change` | the Change is shared. The message says why, and `sharedCause` is the reason as a code | stop pushing; tell the user why. They upload your new files on the branch page on boardrepo.com, unless the Change is merged or closed, or you start a new branch with `start_change` |
 | `not_allowed`, code `session_ended` | this connection's working session on the Change has ended. It lasts up to 24 hours | tell the user that what was pushed is kept. They upload your new files on the branch page on boardrepo.com, or you start a new branch with `start_change` |
 | `source_push_required` | the Push did not say where its files came from | send `filesFromVersionId` or `filesFromRevision`; if you do not know, get the current files and redo the edit in them |
+| "The ZIP omits files" | the ZIP was read as the whole folder and lacks files of the branch. Nothing was saved | push only the files you changed or added, at the branch's own paths, with `fileMode` "changes", the `deletedPaths` the user asked for and a new `operationKey` |
 | `change_request_changed`, code `source_push_moved` | the branch or Main moved past your files | get the current files, redo the edit in them and push again |
 | `change_request_changed` | the Change changed or is Behind Main since you read it | `get_change`, then decide again with the current values |
 | `board_not_found` | the run is stopped, or this is not your Change. For a Suggestion or a review request, also: the session has ended | tell the user; do not retry |

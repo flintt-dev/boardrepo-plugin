@@ -141,9 +141,13 @@ team's boards also need the team boxes on the consent screen.
 | a chat that cannot read the user's files | new board: `create_upload_link`, or for a GitHub repository `import_github_board`, which only names the page where the user imports it; new version of a personal board: `create_upload_link` with the board |
 | an agent with the folder, `prepare_board_upload` listed | the user's own board: `get_board_upload_requirements`, `prepare_board_upload`, PUT the ZIP, `commit_board_upload` |
 | the same agent, a team's board | the catalog actions `prepare_organization_version`, PUT the ZIP, `publish_organization_version`, which returns a link the user opens to save; or a Change, when the team wants review first |
-| Codex through the ChatGPT app: it has the folder, but `prepare_board_upload` is not listed | it cannot send files there. Say why, and offer to connect Codex directly: [references/saving.md](references/saving.md) |
+| ChatGPT, or Codex through the ChatGPT app, `push_board` listed | the user's own board: `push_board` with the ZIP attached as `archive` |
+| Codex through the ChatGPT app: it has the folder, but neither `push_board` nor `prepare_board_upload` is listed | it cannot send files there. Say why, and offer to connect Codex directly: [references/saving.md](references/saving.md) |
 
-Retries, BOM edits and releases: [references/saving.md](references/saving.md).
+For a new board ZIP the whole project folder. For a board that exists send only the files you changed or
+added, with `fileMode` "changes": the board keeps the rest. After a download that left files out, never
+send the folder as whole. What goes in the ZIP, retries, BOM edits and releases:
+[references/saving.md](references/saving.md).
 
 ## When BoardRepo cannot do it
 
