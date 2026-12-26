@@ -144,9 +144,10 @@ team's boards also need the team boxes on the consent screen.
 | ChatGPT, or Codex through the ChatGPT app, `push_board` listed | the user's own board: `push_board` with the ZIP attached as `archive` |
 | Codex through the ChatGPT app: it has the folder, but neither `push_board` nor `prepare_board_upload` is listed | it cannot send files there. Say why, and offer to connect Codex directly: [references/saving.md](references/saving.md) |
 
-For a new board ZIP the whole project folder. For a board that exists send only the files you changed or
-added, with `fileMode` "changes": the board keeps the rest. After a download that left files out, never
-send the folder as whole. What goes in the ZIP, retries, BOM edits and releases:
+A new board always needs every file: ZIP the whole project folder. If your download left files out, first
+download every file again without filters. `fileMode` "changes" is only for a board that already exists: send
+only the files you changed or added, and the board keeps the rest. Never send a folder that lacks files as
+whole. What goes in the ZIP, retries, BOM edits and releases:
 [references/saving.md](references/saving.md).
 
 ## When BoardRepo cannot do it

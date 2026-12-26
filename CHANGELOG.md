@@ -2,6 +2,12 @@
 
 All notable changes to the BoardRepo plugin package are recorded here.
 
+## [1.3.2] - 2026-12-26
+
+- `SKILL.md` and `references/saving.md` say that a new board always needs every file, and that `fileMode`
+  "changes" is only for a board that already exists. They called "changes" the only right choice after a
+  download that left files out, which is refused for a new board.
+
 ## [1.3.1] - 2026-12-26
 
 - `SKILL.md` and `references/saving.md` say when ChatGPT, or Codex through the ChatGPT app, pushes with

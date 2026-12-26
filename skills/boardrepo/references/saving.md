@@ -83,8 +83,12 @@ offer them.
 | a new version of a board | only the files you changed or added, at their project paths | "changes" |
 | a new version, when you hold every file of the push you started from | the whole project folder also works | "whole" |
 
-With "changes" the board keeps every file you did not send. After a download that left files out (only
-what changed since a push, or no 3D models), "changes" is the only right choice: the folder is not whole.
+A new board always needs every file. After a download that left files out (only what changed since a push, or
+no 3D models), download every file again without filters before you save it as a new board. BoardRepo cannot
+tell that files are missing and would save the board without them.
+
+`fileMode` "changes" is only for a board that already exists: it keeps every file you did not send. After a
+download that left files out, use "changes" for that board, because your folder is not whole.
 
 Name a file in `deletedPaths` only when the user wants it removed, with either mode. A rename is the new
 file in the ZIP and the old path in `deletedPaths`. Never list a file because your download or your ZIP
